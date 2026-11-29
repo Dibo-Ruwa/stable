@@ -1,13 +1,16 @@
-import jwt from "jsonwebtoken"
+import { SignJWT } from "jose";
 
-// const JWT_SECRET = process.env.JWT_SECRET
-const JWT_SECRET = "moooooooosss"
+const generateToken = async (id: string) => {
+  const secret = process.env.NEXTAUTH_SECRET;
+  if (!secret) {
+    throw new Error("NEXTAUTH_SECRET must be configured to sign auth tokens");
+  }
 
-// Generate JWT token with user ID and secret key
-const generateToken = (id: string) => {
-  return jwt.sign({ id }, JWT_SECRET, {
-    expiresIn: "30d",
-  });
+  return new SignJWT({ id })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime("30d")
+    .sign(new TextEncoder().encode(secret));
 };
 
 module.exports = generateToken;

@@ -1,30 +1,46 @@
-const jwt = require("jsonwebtoken");
+import { jwtVerify, SignJWT } from "jose";
 
-const secretKey = "blloooppooop";
+const getSigningKey = () => {
+  const secret = process.env.NEXTAUTH_SECRET;
+  if (!secret) {
+    throw new Error("NEXTAUTH_SECRET must be configured to sign auth tokens");
+  }
 
-const generateToken = (userId: string) => {
-  const token = jwt.sign({ userId }, secretKey, { expiresIn: "1d" });
-
-  return token;
+  return new TextEncoder().encode(secret);
 };
 
-const verifyMailToken = (token: string) => {
+const generateToken = async (userId: string) =>
+  new SignJWT({ userId })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime("1d")
+    .sign(getSigningKey());
+
+const verifyMailToken = async (token: string) => {
   try {
-    const decoded = jwt.verify(token, secretKey);
+    const { payload } = await jwtVerify(
+      token,
+      getSigningKey(),
+      { algorithms: ["HS256"] }
+    );
+    if (typeof payload.userId !== "string") {
+      return { valid: false as const, error: "Invalid token payload" };
+    }
+
     return {
-      valid: true,
-      payload: decoded,
+      valid: true as const,
+      payload,
     };
-  } catch (error: any) {
+  } catch (error) {
     return {
-      valid: false,
-      error: error.message,
+      valid: false as const,
+      error: error instanceof Error ? error.message : "Invalid token",
     };
   }
 };
 
 const generateResetPasswordToken = (userId: string) => {
-  // Generate the token based on user ID and purpose (you can use a library like 'jsonwebtoken' for this)
+  // Generate the token based on user ID and purpose.
   const token = "your_token_generation_logic";
   const resetPasswordLink = `https://yourdomain.com/reset-password/${token}`;
 

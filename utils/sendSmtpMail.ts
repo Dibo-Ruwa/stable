@@ -1,7 +1,7 @@
 // utils/sendEmail.ts
 import fs from 'fs';
 import path from 'path';
-import transporter from './smtp';  // Import your SMTP configuration
+import { getTransporter } from "./smtp";
 
 const loadTemplate = (templateName: string): string => {
   const filePath = path.join(process.cwd(), 'email-templates', `${templateName}.html`);
@@ -35,7 +35,7 @@ const sendEmail = async ({ to, subject, template, replacements }: EmailPayload) 
     };
 
     // Send the email using nodemailer
-    const info = await transporter.sendMail(mailOptions);
+    const info = await getTransporter().sendMail(mailOptions);
     console.log('Email sent: ', info.response);
   } catch (error) {
     console.error('Error sending email:', error);

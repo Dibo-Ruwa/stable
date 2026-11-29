@@ -49,7 +49,7 @@ export const authOptions: NextAuthOptions = {
         console.log(user);
 
         if (!user.emailVerified) {
-          const activationLink = generateToken(user._id);
+          const activationLink = await generateToken(String(user._id));
           const baseUrl = process.env.BASE_URL;
 
           // await sendEmail(
