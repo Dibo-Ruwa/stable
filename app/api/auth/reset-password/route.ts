@@ -3,7 +3,7 @@ import { hash } from "bcryptjs";
 import User from "@/utils/models/Users";
 import { connectDB, closeDB } from "@/utils/db";
 import { Cart } from "@/utils/models/Cart";
-import { generateToken, verifyMailToken } from "@/templates/authTemplates";
+import { verifyMailToken } from "@/templates/authTemplates";
 import ActivateAccount from "@/emails/ActivateAccount";
 import sendEmail from "@/utils/resend";
 
@@ -15,9 +15,15 @@ export async function GET(req: Request) {
     const token = url.searchParams.get("token");
 
     if (token) {
-      const decoded = verifyMailToken(token);
+      const decoded = await verifyMailToken(token);
+      if (!decoded.valid) {
+        return NextResponse.json(
+          { message: "Invalid or expired token", success: false },
+          { status: 400 }
+        );
+      }
 
-      const user = await User.findById(decoded?.payload?.userId);
+      const user = await User.findById(decoded.payload.userId);
       if (!user) {
         throw new Error("Invalid email or password");
       }

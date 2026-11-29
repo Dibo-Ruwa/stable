@@ -35,7 +35,7 @@ export async function POST(req: Request) {
 
     // @todo verification mail
 
-    const resetToken = generateToken(userExists._id);
+    const resetToken = await generateToken(String(userExists._id));
 
     const baseUrl = process.env.BASE_URL;
 

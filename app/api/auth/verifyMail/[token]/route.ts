@@ -16,9 +16,12 @@ export async function GET(
 
     const { token } = await params;
 
-    const decoded = verifyMailToken(token);
+    const decoded = await verifyMailToken(token);
+    if (!decoded.valid) {
+      return NextResponse.json({ error: "Invalid or expired token" }, { status: 400 });
+    }
 
-    const user = await User.findById(decoded?.payload?.userId);
+    const user = await User.findById(decoded.payload.userId);
     if (!user) {
       throw new Error("Invalid email or password");
     }

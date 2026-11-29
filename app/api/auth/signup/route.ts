@@ -71,7 +71,7 @@ export async function POST(req: Request) {
     await cart.save();
 
     // Generate activation link
-    const activationLink = generateToken(user._id);
+    const activationLink = await generateToken(String(user._id));
 
     // Send activation email
     await sendEmail({
