@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { hash } from "bcrypt";
+import { hash } from "bcryptjs";
 import User from "@/utils/models/Users";
 import { connectDB, closeDB } from "@/utils/db";
 import { Cart } from "@/utils/models/Cart";
@@ -10,7 +10,7 @@ import { authOptions } from "@/utils/helpers/authOptions";
 import moment from "moment";
 import { Request } from "@/utils/models/Requests";
 
-export async function POST(req: Request, res: Response) {
+export async function POST(req: Request) {
   try {
     await connectDB();
 

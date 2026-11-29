@@ -9,14 +9,21 @@ import "./serviceMenu.css"; // Import the CSS file
 interface Routes {
   trigger?: string | ReactNode;
   toggle?: () => void;
+  dropdownClassName?: string;
   routes?: {
     name: string;
     path: string;
     icon?: string;
+    onClick?: () => void | Promise<void>;
   }[];
 }
 
-const ServiceMenu: FC<Routes> = ({ trigger, routes, toggle }) => {
+const ServiceMenu: FC<Routes> = ({
+  trigger,
+  routes,
+  toggle,
+  dropdownClassName,
+}) => {
   return (
     <NavigationMenu.Root>
       <NavigationMenu.List
@@ -43,7 +50,7 @@ const ServiceMenu: FC<Routes> = ({ trigger, routes, toggle }) => {
             {trigger}
           </NavigationMenu.Trigger>
           <NavigationMenu.Content
-            className="data-[motion=from-start]:animate-enterFromLeft data-[motion=from-end]:animate-enterFromRight data-[motion=to-start]:animate-exitToLeft data-[motion=to-end]:animate-exitToRight serviceMenuContent"
+            className={`data-[motion=from-start]:animate-enterFromLeft data-[motion=from-end]:animate-enterFromRight data-[motion=to-start]:animate-exitToLeft data-[motion=to-end]:animate-exitToRight serviceMenuContent ${dropdownClassName ?? ""}`}
             style={{
               position: "absolute",
               top: "110%",
@@ -55,7 +62,7 @@ const ServiceMenu: FC<Routes> = ({ trigger, routes, toggle }) => {
               minWidth: "200px",
               display: "grid",
               gridGap: "10px",
-              zIndex: "100"
+              zIndex: 100
             }}
           >
             {routes &&

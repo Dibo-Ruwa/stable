@@ -19,8 +19,6 @@ export const CustomBookingModal: React.FC<CustomBookingModalProps> = ({
   isOpen,
   onClose,
 }) => {
-  if (!isOpen) return null;
-
   // Separate state for each checkbox
   const [isPickUpChecked, setIsPickUpChecked] = useState<boolean>(false);
   const [isDeliveryChecked, setIsDeliveryChecked] = useState<boolean>(false);
@@ -29,6 +27,8 @@ export const CustomBookingModal: React.FC<CustomBookingModalProps> = ({
   const [showExtraItems1, setShowExtraItems1] = useState<boolean>(false);
   const [showExtraItems2, setShowExtraItems2] = useState<boolean>(false);
   const [showExtraItems3, setShowExtraItems3] = useState<boolean>(false);
+  const [scheduleDate, setScheduleDate] = useState("2024-08-17");
+  const [scheduleTime, setScheduleTime] = useState("00:00");
 
 
   
@@ -52,6 +52,8 @@ export const CustomBookingModal: React.FC<CustomBookingModalProps> = ({
   const handleAddMoreClick3 = () => {
     setShowExtraItems3((prev) => !prev);
   };
+
+  if (!isOpen) return null;
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -148,14 +150,16 @@ export const CustomBookingModal: React.FC<CustomBookingModalProps> = ({
           <div className="CustomAddMore_SD">
             <p>Schedule Delivery (optional)</p>
             <ScheduleDate
-              date="17, August, 2024"
+              date={scheduleDate}
               label="Date"
               className="CustomAddMore_SDD"
+              onDateChange={setScheduleDate}
             />
             <ScheduleTime
-              time="12:00 AM"
+              time={scheduleTime}
               label="Time"
               className="CustomAddMore_SDD"
+              onTimeChange={setScheduleTime}
             />
           </div>
         </div>

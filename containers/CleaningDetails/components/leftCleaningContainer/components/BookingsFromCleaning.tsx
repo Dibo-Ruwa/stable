@@ -171,7 +171,6 @@ export const BookingsFromCleaning = () => {
                     totalPrice={request?.total}
                     openModal={openModal}
                     buttonText="Pay Now"
-                    bgColor="rgba(183, 224, 182, 0.2)"
                     color="black"
                     onSuccess={() => onSuccess(request._id)}
                     onClose={onClose}

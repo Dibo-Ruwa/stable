@@ -179,16 +179,16 @@ export const CartDropdown: React.FC<CartDropdownProps> = ({ setIsCartDropdownOpe
                 <div className="CartDropdown_CardDown">
                   <div className="Cart_CheckboxStock">
                     <Checkbox
-                      checked={checkedItems.has(item._id)}
+                      checked={checkedItems.has(String(item._id ?? item.id))}
                       onChange={(isChecked) =>
-                        handleCheckboxChange(item._id, isChecked)
+                        handleCheckboxChange(String(item._id ?? item.id), isChecked)
                       }
                     />
                   </div>
                   <PropertyCounter
                     initialCount={item.quantity}
                     onCountChange={(newQuantity) =>
-                      handleQuantityChange(item._id, newQuantity)
+                      handleQuantityChange(String(item._id ?? item.id), newQuantity)
                     }
                     buttonClass="counterButton"
                     className="counterContainer"

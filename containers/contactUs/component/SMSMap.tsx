@@ -35,7 +35,7 @@ export const SMSMap = () => {
           width="100%"
           height="600"
           style={{ border: 0 }}
-          allowFullScreen=""
+          allowFullScreen
           loading="lazy"
           title="Bayero University Kano Location"
           className="mapLocation_iframe"

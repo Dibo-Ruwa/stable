@@ -16,7 +16,13 @@ export const addCartItemAPI = async (product: FoodData) => {
       ...product,
       imageUrl: product.imageUrl || "/placeholder.png",
       prep_time: product.prep_time,
-
+      extras: product.extras.map((extra) => ({
+        title: extra.title,
+        price: extra.price,
+        quantity: extra.quantity,
+        imageUrl: extra.imageUrl,
+        prep_time: extra.prep_time,
+      })),
     });
     return response.data;
   } catch (error) {

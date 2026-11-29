@@ -4,7 +4,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/utils/helpers/authOptions";
 import Notification from "@/utils/models/Notifications";
 
-export async function POST(req: Request, res: Response) {
+export async function POST(req: Request) {
   try {
     await connectDB();
 
@@ -37,7 +37,7 @@ export async function POST(req: Request, res: Response) {
 }
 
 // GET route to retrieve notifications
-export async function GET(req: Request, res: Response) {
+export async function GET(req: Request) {
   try {
     await connectDB();
 
@@ -63,7 +63,7 @@ export async function GET(req: Request, res: Response) {
 }
 
 // PUT route to update notification as read
-export async function PUT(req: Request, res: Response) {
+export async function PUT(req: Request) {
   try {
     await connectDB();
 

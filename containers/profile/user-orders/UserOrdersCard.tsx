@@ -6,7 +6,7 @@ import Link from "next/link";
 interface UserOrdersCardProps {
   className?: string;
   children: ReactNode;
-  id?: number;
+  id?: number | string;
   type?: string; // Added the type parameter
 }
 

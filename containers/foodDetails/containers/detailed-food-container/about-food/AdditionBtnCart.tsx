@@ -55,7 +55,7 @@ export const AdditionBtnCart: React.FC<CartDropdownProps> = ({
       if (cartItem) {
         setExtras(prevExtras =>
           prevExtras.map(extra => {
-            const cartExtra = cartItem.extras.find(e => e._id === extra._id);
+            const cartExtra = cartItem.extras?.find(e => e._id === extra._id);
             return cartExtra ? { ...extra, quantity: cartExtra.quantity } : extra;
           })
         );

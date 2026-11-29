@@ -291,7 +291,10 @@ export const ServiceOrderDetails: React.FC<ServiceOrderDetailsProps> = ({
                   <IoLocationOutline />
                   Service Location
                 </div>
-                <div className="value">{quote.from || quote.user.address}</div>
+                <div className="value">
+                  {quote.from ||
+                    (typeof quote.user === "string" ? "" : quote.user.address)}
+                </div>
               </InfoSection>
             )}
           </MainInfo>
@@ -303,10 +306,13 @@ export const ServiceOrderDetails: React.FC<ServiceOrderDetailsProps> = ({
                 Service Items
               </div>
               <ItemsGrid>
-                {quote.items.map((item) => (
-                  <div key={item._id} className="item">
+                {quote.items.map((item, index) => (
+                  <div
+                    key={item._id ?? `${quote._id}-${index}`}
+                    className="item"
+                  >
                     {item.name}
-                    <span>×{item.amount}</span>
+                    <span>×{item.amount ?? item.quantity}</span>
                   </div>
                 ))}
               </ItemsGrid>
@@ -314,7 +320,7 @@ export const ServiceOrderDetails: React.FC<ServiceOrderDetailsProps> = ({
           </ServiceInfo>
         </CardBody>
 
-        {!quote.isPaid && !isSubmitting && (
+        {!quote.isPaid && !isSubmitting && quote.total != null && (
           <PaymentSection>
             <div className="amount">
               <FaMoneyBillWave />

@@ -37,9 +37,9 @@ const OrderPage = () => {
     <OrderDetailsContainer>
       {orderType === 'cart' ? (
         <FoodOrderDetails orderId={params.id as string} order={order} />
-      ) : (
+      ) : quote ? (
         <ServiceOrderDetails orderId={params.id as string} quote={quote} />
-      )}
+      ) : null}
     </OrderDetailsContainer>
   );
 };

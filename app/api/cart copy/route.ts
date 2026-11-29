@@ -7,7 +7,7 @@ import User from "@/utils/models/Users";
 import { CartItem } from "@/utils/types/types";
 import { Subscription } from "@/utils/models/Subscription";
 
-export async function POST(req: Request, res: Response) {
+export async function POST(req: Request) {
   try {
     await connectDB();
 
@@ -101,7 +101,7 @@ export async function POST(req: Request, res: Response) {
   }
 }
 
-export async function GET(req: Request, res: Response) {
+export async function GET(req: Request) {
   try {
     await connectDB();
 
@@ -129,7 +129,7 @@ export async function GET(req: Request, res: Response) {
   }
 }
 
-export async function DELETE(req: Request, res: Response) {
+export async function DELETE(req: Request) {
   try {
     await connectDB();
 

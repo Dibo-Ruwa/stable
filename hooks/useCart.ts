@@ -66,6 +66,7 @@ export const useCart = () => {
     couponInfo: coupon ? {
       code: coupon.code,
       discount: coupon.discount,
+      couponId: coupon.couponId,
       mode: coupon.mode
     } : null,
     additionalInfo: ""

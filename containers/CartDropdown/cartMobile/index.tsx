@@ -184,16 +184,16 @@ export const CartDropdownMobile: React.FC<CartDropdownProps> = ({ setIsCartDropd
                 <CartDropdownCardDown>
                   <CartCheckboxStock>
                     <Checkbox
-                      checked={checkedItems.has(item._id)}
+                      checked={checkedItems.has(String(item._id ?? item.id))}
                       onChange={(isChecked) =>
-                        handleCheckboxChange(item._id, isChecked)
+                        handleCheckboxChange(String(item._id ?? item.id), isChecked)
                       }
                     />
                   </CartCheckboxStock>
                   <PropertyCounter
                     initialCount={item.quantity}
                     onCountChange={(newQuantity) =>
-                      handleQuantityChange(item._id, newQuantity)
+                      handleQuantityChange(String(item._id ?? item.id), newQuantity)
                     }
                     buttonClass={CounterButton}
                     className={CounterContainer}
@@ -202,9 +202,7 @@ export const CartDropdownMobile: React.FC<CartDropdownProps> = ({ setIsCartDropd
               </CartDropdownCard>
             ))}
           </CartDropdownCards>
-          <BtnCheckout onClick={handleCheckoutClick}>
-            Continue
-          </BtnCheckout>
+          <BtnCheckout text="Continue" onClick={handleCheckoutClick} />
         </>
       ) : (
         <SelectCourier onClose={handleCloseAll} onBack={handleModalClose} />

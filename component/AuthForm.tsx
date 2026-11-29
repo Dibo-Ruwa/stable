@@ -23,7 +23,7 @@ export interface AuthField {
   name: string;
   label: string;
   type: string;
-  placeholder: string;
+  placeholder?: string;
 }
 
 const AuthFormContainer = styled.div`

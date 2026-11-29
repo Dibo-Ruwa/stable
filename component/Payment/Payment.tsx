@@ -40,7 +40,8 @@ const Payment: FC<Props> = ({ modal }) => {
   // const [location, setLocation] = useState("");
 
   const { cartItems, subscriptions } = useCartStore();
-  const { totalPrice } = useCart();
+  const { cartMeta, totalQuantities } = useCart();
+  const totalPrice = cartMeta.subtotal;
   const { isSubmitting, isError, isSuccess, handleCartOrderSubmit } =
     useOrder();
   
@@ -242,15 +243,26 @@ const Payment: FC<Props> = ({ modal }) => {
   const deliveryFee = getDeliveryFee(location);
   const totalPriceWithDelivery = totalPrice + deliveryFees;
 
-  const onSuccess = () => {
-    handleCartOrderSubmit(referenceId, totalPrice, deliveryFees);
+  const onSuccess = async () => {
+    await handleCartOrderSubmit(referenceId, totalPrice, deliveryFees, location, {
+      orderType: cartMeta.orderType,
+      scheduledDelivery: cartMeta.scheduledDelivery,
+      deliveryMethod: "delivery",
+      infoPass: cartMeta.additionalInfo,
+      couponInfo: cartMeta.couponInfo?.couponId
+        ? {
+            ...cartMeta.couponInfo,
+            couponId: cartMeta.couponInfo.couponId,
+            mode: cartMeta.couponInfo.mode ?? "general",
+          }
+        : null,
+    });
   };
 
   const onClose = () => {
     console.log("closed");
   };
 
-  const { totalQuantities } = useCart();
   return (
     <Container>
       <Column>

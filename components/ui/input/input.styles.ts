@@ -64,11 +64,11 @@ export const Error = styled.span<StyledProps>`
 export const PasswordMeter = styled.div<StyledProps>`
   height: 8px;
   background: 
-    ${({ $progress }) =>
+    ${({ $progress = 0 }) =>
       $progress < 33 ? "#FF6565" : $progress < 66 ? "#FED330" : "#2ECC71"}
   ;
   border-radius: 4px;
   margin-top: 5px;
-  width: ${({ $progress }) => `${$progress}%`};
+  width: ${({ $progress = 0 }) => `${$progress}%`};
   transition: width 0.3s ease-in-out;
 `;

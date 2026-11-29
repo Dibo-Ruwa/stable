@@ -12,6 +12,7 @@ interface ScheduleTimeProps {
   label: string;
   icon?: React.ElementType;
   onTimeChange: (newTime: string) => void;
+  disabled?: boolean;
 }
 
 export const ScheduleTime: React.FC<ScheduleTimeProps> = ({
@@ -21,6 +22,7 @@ export const ScheduleTime: React.FC<ScheduleTimeProps> = ({
   IconClassName,
   icon: Icon = CiClock2,
   onTimeChange,
+  disabled = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement | null>(null);
@@ -28,6 +30,7 @@ export const ScheduleTime: React.FC<ScheduleTimeProps> = ({
   // Toggle open/close state
   const handleToggle = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (disabled) return;
     setIsOpen(!isOpen);
   };
 
@@ -59,6 +62,7 @@ export const ScheduleTime: React.FC<ScheduleTimeProps> = ({
       className={`${styles.MovingScheduleTimeCard} ${className}`}
       onClick={handleToggle}
       aria-expanded={isOpen}
+      aria-disabled={disabled}
     >
       <div className={styles.MovingScheduleTimeContent}>
         <div className={styles.MovingScheduleTimeFrame}>

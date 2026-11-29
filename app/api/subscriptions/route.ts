@@ -7,7 +7,7 @@ import { Subscription } from "@/utils/models/Subscription";
 import sendEmail from "@/utils/sendSmtpMail";
 import moment from "moment";
 
-export async function POST(req: Request, res: Response) {
+export async function POST(req: Request) {
   try {
     await connectDB();
 
@@ -138,7 +138,7 @@ export async function POST(req: Request, res: Response) {
 }
 
 // GET route to retrieve subscriptions
-export async function GET(req: Request, res: Response) {
+export async function GET(req: Request) {
   try {
     await connectDB();
 

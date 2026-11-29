@@ -7,7 +7,7 @@ import { generateToken, verifyMailToken } from "@/templates/authTemplates";
 import ActivateAccount from "@/emails/ActivateAccount";
 import sendEmail from "@/utils/resend";
 
-export async function GET(req: Request, res: Response) {
+export async function GET(req: Request) {
   try {
     await connectDB();
 
@@ -47,7 +47,7 @@ export async function GET(req: Request, res: Response) {
 
   }
 }
-export async function POST(req: Request, res: Response) {
+export async function POST(req: Request) {
   try {
     await connectDB();
     if (!req.body)

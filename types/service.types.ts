@@ -5,19 +5,18 @@ export interface ServiceQuote {
   type: 'moving' | 'cleaning' | 'laundry';
   status: 'pending' | 'paid' | 'processing' | 'delivered' | 'dispatched';
   isPaid: boolean;
-  total: number;
+  total?: number;
   date: string;
   pickUpTime?: string;
   currentLocation?: string;
   deliveryLocation?: string;
   from?: string;
-  user: {
-    address: string;
-  };
+  user: string | { address?: string };
   items: {
-    _id: string;
+    _id?: string;
     name: string;
-    amount: number;
+    quantity: number;
+    amount?: number;
   }[];
 }
 

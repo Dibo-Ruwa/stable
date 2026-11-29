@@ -2,7 +2,7 @@ import { closeDB, connectDB } from "@/utils/db";
 import User from "@/utils/models/Users";
 import { NextRequest, NextResponse } from "next/server";
 
-export async function PUT(req: NextRequest, res: Response) {
+export async function PUT(req: NextRequest) {
   try {
     await connectDB();
 

@@ -176,7 +176,9 @@ export const CouponInput = () => {
       toast.success("Coupon applied successfully!");
       setCouponCode("");
     } catch (error) {
-      toast.error(error?.message || "Failed to apply coupon.");
+      toast.error(
+        error instanceof Error ? error.message : "Failed to apply coupon."
+      );
     } finally {
       setIsApplying(false);
     }

@@ -1,10 +1,9 @@
 import GroceriesDetail from "@/containers/groceriesDetails/GroceriesDetail";
-import React from "react";
 
 export type IpageProps = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
 
@@ -12,7 +11,9 @@ export const metadata = {
   title: "Grocery Details",
 };
 
-const page: React.FC<IpageProps> = ({ params: { id } }) => {
+const page = async ({ params }: IpageProps) => {
+  const { id } = await params;
+
   return (
     <div>
       <GroceriesDetail id={id} />

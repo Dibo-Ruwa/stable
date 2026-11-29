@@ -12,7 +12,7 @@ import { PasswordRecorvery } from "@/emails/mails";
 import { sendMail } from "@/utils/sendMail";
 
 
-export async function POST(req: Request, res: Response) {
+export async function POST(req: Request) {
   try {
     await connectDB();
 

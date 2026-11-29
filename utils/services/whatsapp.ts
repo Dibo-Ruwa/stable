@@ -63,7 +63,7 @@ export async function sendWhatsAppNotification(phone: string, message: string) {
     console.error('WhatsApp notification error:', error);
     return {
       status: 'error',
-      error: error.message
+      error: error instanceof Error ? error.message : String(error)
     };
   }
 }

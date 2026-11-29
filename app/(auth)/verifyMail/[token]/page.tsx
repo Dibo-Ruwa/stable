@@ -1,13 +1,13 @@
 import VerifyMail from "@/containers/verifyMail/VerifyMail";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     token: string;
-  };
+  }>;
 }
 
 async function Page({ params }: PageProps) {
-  const token = params.token;
+  const { token } = await params;
   
   return (
     <div>

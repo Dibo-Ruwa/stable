@@ -35,7 +35,7 @@ import { useSession } from "next-auth/react";
 interface Modal {
   isOpen: boolean;
   message: string;
-  type: string;
+  type: "success" | "error";
 }
 
 interface CartState {
@@ -70,7 +70,7 @@ interface CartState {
   updateQuantity: (id: string, action: string, extraId?: string, extraInfo?: ExtraInfo) => Promise<void>;
   updateExtraQuantity: (itemId: string, extraId: string, newQuantity: number) => Promise<void>;
   clearCart: () => Promise<void>;
-  applyCoupon: (code: string, userId: string) => Promise<void>; // Add userId parameter
+  applyCoupon: (code: string) => Promise<void>;
   removeCoupon: () => void;
   closeModal: () => void;
   calculateTotalWithExtras: (cartItems: CartItem[]) => number;

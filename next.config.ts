@@ -15,10 +15,6 @@ const nextConfig = {
   compiler: {
     styledComponents: true,
   },
-  typescript: {
-    // Temporarily set to true while we fix the types
-    ignoreBuildErrors: true,
-  },
 };
 
 module.exports = nextConfig;

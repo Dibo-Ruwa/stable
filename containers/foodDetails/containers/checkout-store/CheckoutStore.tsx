@@ -186,9 +186,9 @@ const { handleCartOrderSubmit } = useOrder();
   // Calculate subtotal without delivery fee
   const subtotal = cartItems.reduce((acc, item) => {
     const itemTotal = item.price * item.quantity;
-    const extrasTotal = item.extras.reduce((extraAcc, extra) => 
+    const extrasTotal = item.extras?.reduce((extraAcc, extra) =>
       extraAcc + (extra.price * extra.quantity), 0);
-    return acc + itemTotal + extrasTotal;
+    return acc + itemTotal + (extrasTotal ?? 0);
   }, 0);
 
   // Calculate delivery discount if coupon is delivery mode
@@ -210,6 +210,13 @@ const { handleCartOrderSubmit } = useOrder();
   const finalTotal = subtotal - itemDiscount + Math.max(0, finalDeliveryFee);
 
   const onSuccess = async () => {
+    const orderRegion =
+      deliveryMethod === "delivery" ? selectedRegion : "Vendor Location";
+    if (!orderRegion) {
+      setLocationError("Please select a delivery location.");
+      return;
+    }
+
     try {
       setIsRedirecting(true);
 
@@ -218,11 +225,11 @@ const { handleCartOrderSubmit } = useOrder();
         scheduledDelivery: orderType === 'pre-order' ? scheduledDelivery : null,
         deliveryMethod,
         infoPass,
-        couponInfo: coupon && coupon.code ? {
+        couponInfo: coupon && coupon.code && coupon.couponId ? {
           code: coupon.code,
           discount: coupon.discount,
           couponId: coupon.couponId,
-          mode: coupon.mode
+          mode: coupon.mode ?? "general"
         } : null
       };
 
@@ -230,7 +237,7 @@ const { handleCartOrderSubmit } = useOrder();
         referenceId, 
         finalTotal, 
         finalDeliveryFee, 
-        deliveryMethod === 'delivery' ? selectedRegion : 'Vendor Location',
+        orderRegion,
         orderSubmitData
       );
 
@@ -264,7 +271,7 @@ const { handleCartOrderSubmit } = useOrder();
     // Proceed with checkout...
   };
 
-  const handleRegionSelect = (region: string) => {
+  const handleRegionSelect = (region: string | null) => {
     setSelectedRegion(region);
     setLocationError(null);
   };
@@ -327,7 +334,6 @@ const { handleCartOrderSubmit } = useOrder();
         deliveryDiscount={deliveryDiscount}
         itemDiscount={itemDiscount}
         total={finalTotal}
-        couponDiscount={coupon?.discount || 0}
         orderType={orderType} // Add this prop
         scheduledDelivery={orderType === 'pre-order' ? scheduledDelivery : undefined} // Add this prop
       />
