@@ -8,9 +8,16 @@ import { useRouter } from "next/navigation";
 // Define the updated Quote type
 export interface Quote {
   _id: string;
-  type: string;
+  type: "moving" | "cleaning" | "laundry";
   categories: string[];
-  items: { name: string; quantity: number; image: string | null, video: string | null }[];
+  items: {
+    _id?: string;
+    name: string;
+    quantity: number;
+    amount?: number;
+    image: string | null;
+    video: string | null;
+  }[];
   currentLocation?: string;
   deliveryLocation?: string;
   pickUpDate?: string;
@@ -20,7 +27,7 @@ export interface Quote {
   from?: string;
   to?: string;
   date: string;
-  user: string;
+  user: string | { address?: string; firstName?: string; lastName?: string; phone?: string };
   createdAt: Date;
   updatedAt: Date;
   status: 'processing' | 'delivered' | 'pending';

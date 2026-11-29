@@ -20,7 +20,7 @@ type Item = {
   quantity: number;
 };
 
-export async function GET(req: Request, res: Response) {
+export async function GET(req: Request) {
   try {
     await connectDB();
 
@@ -51,7 +51,7 @@ export async function GET(req: Request, res: Response) {
   }
 }
 
-export async function POST(req: Request, res: Response) {
+export async function POST(req: Request) {
   try {
     await connectDB();
 

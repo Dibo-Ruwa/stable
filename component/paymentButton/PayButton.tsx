@@ -15,10 +15,10 @@ interface PaymentButtonProps {
     errorType: "success" | "error" | "info",
     errorMessage: string
   ) => void;
-  onSuccess: () => Promise<void>;
+  onSuccess: () => void | Promise<void>;
   onClose: () => void;
-  disabled: boolean;
-  setShowSuccessModal: (value: boolean) => void; // Updated type
+  disabled?: boolean;
+  setShowSuccessModal?: (value: boolean) => void;
   className?: string; // New prop for custom styling
 }
 
@@ -32,7 +32,7 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
   setShowSuccessModal,
   onClose,
   referenceId,
-  disabled,
+  disabled = false,
   className, // New prop for custom styling
 }) => {
   const [isProcessing, setIsProcessing] = useState(false);
@@ -76,8 +76,8 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
       paymentFn(
         () => {
           // onSuccess();
-          onSuccess().then(() => {
-            setShowSuccessModal(true); // Call setShowSuccessModal to show the success modal
+          Promise.resolve(onSuccess()).then(() => {
+            setShowSuccessModal?.(true);
           });
           setIsProcessing(false);
         },

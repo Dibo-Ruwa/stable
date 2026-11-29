@@ -8,12 +8,12 @@ import { CartItem } from "@/utils/types/types";
 
 export async function PUT(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await connectDB();
     const body = await req.json();
-    const id = params.id;
+    const { id } = await params;
     const { action, extraId, extraDetails, orderType, scheduledDelivery } = body;
     
     console.log('PUT request body:', { id, action, extraId, extraDetails, orderType, scheduledDelivery });
@@ -180,12 +180,12 @@ export async function PUT(
 
 export async function DELETE(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await connectDB();
 
-    const itemIdToDelete = params.id;
+    const { id: itemIdToDelete } = await params;
     if (!itemIdToDelete)
       return NextResponse.json(
         { error: "Item ID is missing" },

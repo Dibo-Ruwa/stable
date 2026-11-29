@@ -15,7 +15,7 @@ import {
   SubscriptionConfirmationEmail,
 } from "@/emails";
 
-export async function POST(req: Request, res: Response) {
+export async function POST(req: Request) {
   try {
     await connectDB();
 

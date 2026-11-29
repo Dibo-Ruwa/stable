@@ -72,6 +72,7 @@ export type CartItem = Product & {
   _id?: string;
   quantity: number;
   total: number;
+  totalPrice?: number;
   vendor: {
     _id: string;
     name: string;
@@ -171,10 +172,10 @@ export interface CleaningItemType {
 
 
 export interface LaundryItemType {
-  id: number;
+  id?: number;
   name: string;
   quantity: number;
-  image: string | null;
+  image?: string | null;
 }
 
 export interface FoodData {
@@ -189,9 +190,9 @@ export interface FoodData {
   vendor: {
     _id: string;
     name: string;
-    phone: string;
+    phone?: string;
     owner: string;
-    allowPickup: boolean; 
+    allowPickup?: boolean;
     branch: {
       location: {
         city: {

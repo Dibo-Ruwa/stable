@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import ResetPassword from "@/containers/resetPassword/ResetPassword";
 
 type Props = {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Page({ searchParams }: Props) {
-  const token = await Promise.resolve(searchParams.token);
+  const { token } = await searchParams;
 
   if (!token || Array.isArray(token)) {
     return <div>Error: Invalid token!</div>;

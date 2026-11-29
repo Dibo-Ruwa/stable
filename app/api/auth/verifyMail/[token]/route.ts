@@ -9,12 +9,12 @@ import sendEmail from "@/utils/sendSmtpMail";
 
 export async function GET(
   req: Request,
-  { params }: { params: { token: string } }
+  { params }: { params: Promise<{ token: string }> }
 ) {
   try {
     await connectDB();
 
-    const token = params.token;
+    const { token } = await params;
 
     const decoded = verifyMailToken(token);
 

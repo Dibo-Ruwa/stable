@@ -77,7 +77,9 @@ const Cart: React.FC = () => {
                     <CartSubscription
                       key={subscription._id}
                       subscription={subscription}
-                      onDelete={() => removeSubscription(subscription._id)}
+                      onDelete={() => {
+                        if (subscription._id) removeSubscription(subscription._id);
+                      }}
                       modal={openModal}
                     />
                   ))}

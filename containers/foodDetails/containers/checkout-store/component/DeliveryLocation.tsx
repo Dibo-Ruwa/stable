@@ -89,7 +89,7 @@ export const DeliveryLocation: React.FC<DeliveryLocationProps> = ({
   deliveryMethod,  // Add this prop
 }) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const { deliveryInfo, setDeliveryInfo } = useCartStore(); // Using the store hook
+  const { deliveryInfo } = useCartStore();
 
   // Reset delivery info when switching to pickup
   React.useEffect(() => {

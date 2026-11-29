@@ -42,9 +42,11 @@ export const SecondSimilarMeal: React.FC<FirstSimilarMealProps> = ({ id }) => {
             return (
               <MostSoldCard key={item.id}>
                 <div style={{ position: "relative" }}>
-                  <MostSoldCardLinkDiv href={`/food/${item.id}`} key={item.id}>
-                    <MostSoldCardImg src={item.img} alt={item.smallTitle} />
-                  </MostSoldCardLinkDiv>
+                  <Link href={`/food/${item.id}`} key={item.id}>
+                    <MostSoldCardLinkDiv>
+                      <MostSoldCardImg src={item.img} alt={item.smallTitle} />
+                    </MostSoldCardLinkDiv>
+                  </Link>
                   <div>
                     <FavoriteIcon
                       style={{
@@ -80,9 +82,11 @@ export const SecondSimilarMeal: React.FC<FirstSimilarMealProps> = ({ id }) => {
                     <MostSoldCardReminder>
                       {item.remenderText}
                     </MostSoldCardReminder>
-                    <MostSoldCardPrizeLink href={item.prizeLink}>
-                      <PrizeIcon />
-                    </MostSoldCardPrizeLink>
+                    <Link href={item.prizeLink}>
+                      <MostSoldCardPrizeLink>
+                        <PrizeIcon />
+                      </MostSoldCardPrizeLink>
+                    </Link>
                   </MostSoldCardPrize>
                 </MostSoldCardContent>
               </MostSoldCard>

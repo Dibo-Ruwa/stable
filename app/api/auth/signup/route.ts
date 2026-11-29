@@ -6,7 +6,7 @@ import { Cart } from "@/utils/models/Cart";
 import { generateToken } from "@/templates/authTemplates";
 import sendEmail from "@/utils/sendSmtpMail"; 
 
-export async function POST(req: Request, res: Response) {
+export async function POST(req: Request) {
   try {
     await connectDB();
 

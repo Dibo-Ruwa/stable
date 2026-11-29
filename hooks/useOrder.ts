@@ -75,11 +75,11 @@ const useOrder = () => {
   const openModal = (
     errorType: "success" | "error" | "info",
     errorMessage: string,
-    id: string
+    id?: string
   ) => {
     setModalMessage(errorMessage);
     setModalErrorType(errorType);
-    setOrderId(id);
+    setOrderId(id ?? null);
     setShowModal(true);
 
     console.log(showModal);

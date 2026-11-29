@@ -9,12 +9,12 @@ import { Subscription } from "@/utils/models/Subscription";
 
 export async function GET(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await connectDB();
 
-    const id = params.id;
+    const { id } = await params;
     if (!id)
       return NextResponse.json(
         { error: "Item ID is missing" },
@@ -48,12 +48,12 @@ export async function GET(
 }
 export async function DELETE(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await connectDB();
 
-    const itemIdToDelete = params.id;
+    const { id: itemIdToDelete } = await params;
     if (!itemIdToDelete)
       return NextResponse.json(
         { error: "Item ID is missing" },

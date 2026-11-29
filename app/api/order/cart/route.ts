@@ -14,7 +14,11 @@ interface CartItem {
   title: string;
   quantity: number;
   price: number;
-  extras: Extra[];
+  extras?: Extra[];
+  vendor?: {
+    name?: string;
+    phone?: string;
+  };
 }
 
 interface Extra {
@@ -48,7 +52,7 @@ const validateScheduledDelivery = (scheduledDelivery: {
   }
 };
 
-export async function POST(req: Request, res: Response) {
+export async function POST(req: Request) {
   try {
     // Connect to the database
     await connectDB();
@@ -114,12 +118,12 @@ export async function POST(req: Request, res: Response) {
     }
 
     // Calculate the total amount including extras
-    const totalAmount = existingCart.cartItems.reduce((acc, item) => {
+    const totalAmount = existingCart.cartItems.reduce((acc: number, item: CartItem) => {
       const itemTotal = item.price * item.quantity;
-      const extrasTotal = item.extras.reduce(
-        (extraAcc, extra) => extraAcc + extra.price * extra.quantity,
+      const extrasTotal = item.extras?.reduce(
+        (extraAcc: number, extra: Extra) => extraAcc + extra.price * extra.quantity,
         0
-      );
+      ) ?? 0;
       return acc + itemTotal + extrasTotal;
     }, 0);
 
@@ -142,7 +146,7 @@ export async function POST(req: Request, res: Response) {
         : 0;
 
     // Create order data with proper handling for pickup/delivery
-    const orderData = {
+    const orderData = Object.fromEntries(Object.entries({
       orderItems: existingCart.cartItems,
       type: "cart",
       email: user.email,
@@ -160,14 +164,7 @@ export async function POST(req: Request, res: Response) {
       scheduledDelivery: body.scheduledDelivery || null,
       infoPass: body.infoPass,
       coupon: body.couponInfo && Object.keys(body.couponInfo).length > 0 ? body.couponInfo : null
-    };
-
-    // Remove undefined or empty values
-    Object.keys(orderData).forEach(key => {
-      if (orderData[key] === undefined || orderData[key] === null) {
-        delete orderData[key];
-      }
-    });
+    }).filter(([, value]) => value !== undefined && value !== null));
 
     console.log("Order data being saved:", orderData);
 
@@ -181,9 +178,9 @@ export async function POST(req: Request, res: Response) {
       if (order.coupon?.couponId) {
         try {
           await updateCouponUsage({
-            couponId: order.coupon.couponId,
-            userId: user._id,
-            orderId: order._id,
+            couponId: String(order.coupon.couponId),
+            userId: user._id.toString(),
+            orderId: order._id.toString(),
             orderTotal: totalAmount,
             discountAmount: order.coupon.discount,
           });
@@ -200,7 +197,11 @@ export async function POST(req: Request, res: Response) {
         cart: existingCart,
       });
       return NextResponse.json(
-        { error: "Failed to save order", details: saveError.message },
+        {
+          error: "Failed to save order",
+          details:
+            saveError instanceof Error ? saveError.message : String(saveError),
+        },
         { status: 400 }
       );
     }
@@ -224,13 +225,13 @@ Scheduled for: ${order.scheduledDelivery.date} at ${order.scheduledDelivery.time
 ${
   item.extras?.length
     ? `Extras: ${item.extras
-        .map((e) => `${e.title} (x${e.quantity})`)
+        .map((e: Extra) => `${e.title} (x${e.quantity})`)
         .join(", ")}`
     : ""
 }
 Total: ₦${
           item.price * item.quantity +
-          (item.extras?.reduce((acc, e) => acc + e.price * e.quantity, 0) || 0)
+          (item.extras?.reduce((acc: number, e: Extra) => acc + e.price * e.quantity, 0) || 0)
         }
 `;
 
@@ -264,13 +265,13 @@ Total: ₦${
       .map((item: CartItem) => {
         const itemTotal = item.price * item.quantity;
         const extras = item.extras
-          .map(
+          ?.map(
             (extra) =>
               `${extra.title} (x${extra.quantity}) - ₦${
                 extra.price * extra.quantity
               }`
           )
-          .join(", ");
+          .join(", ") ?? "";
         return `<li>${item.title} - ${item.quantity} - ₦${itemTotal} ${
           extras ? `- Extras: ${extras}` : ""
         }</li>`;
@@ -315,7 +316,7 @@ Total: ₦${
             : "No coupon applied",
             couponDetails: order.coupon && order.coupon.code
             ? `${order.coupon.code} - ₦${order.coupon.discount} off ${order.coupon.mode ? `(${order.coupon.mode})` : ''}`
-            : null
+              : "No coupon",
         },
       };
 
@@ -328,7 +329,7 @@ Total: ₦${
 
     // Create vendors string from cart items
     const vendorNames = existingCart.cartItems
-      .map((item) => item.vendor?.name)
+      .map((item: CartItem) => item.vendor?.name)
       .filter(Boolean)
       .join(", ");
 
@@ -347,7 +348,7 @@ Total: ₦${
           partnerFullName: vendorNames || "Not assigned",
           total: order.total,
           customerAddress: `${user.address || ''}, ${user.lga || ''}, ${user.state || ''}`,
-          customerPhone: user.phone,
+          customerPhone: user.phone ?? "",
           orderTimestamp: moment(order.createdAt).format("MMMM D, YYYY, h:mm a"),
           deliveryMethod: order.deliveryMethod?.toUpperCase() || 'N/A',
           selectedRegion: order.deliveryMethod === "pickup" 
@@ -356,10 +357,10 @@ Total: ₦${
           orderType: order.orderType?.toUpperCase() || 'INSTANT',
           scheduledDelivery: order.orderType === "pre-order" 
             ? `${order.scheduledDelivery.date} at ${order.scheduledDelivery.time}`
-            : null,
+            : "Not Applicable",
           couponDetails: order.coupon && order.coupon.code
             ? `${order.coupon.code} - ₦${order.coupon.discount} off ${order.coupon.mode ? `(${order.coupon.mode})` : ''}`
-            : null,
+            : "No coupon",
         },
       });
       console.log("Admin email sent successfully to multiple recipients");
@@ -411,7 +412,7 @@ Total: ₦${
   }
 }
 
-export async function GET(req: Request, res: Response) {
+export async function GET(req: Request) {
   try {
     await connectDB();
 

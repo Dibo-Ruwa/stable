@@ -210,9 +210,10 @@ export const CartInfo: React.FC<CartInfoProps> = ({
       <div className="CartDropdown_Cards">
         {cartItems?.map((item) => {
           const itemQuantity = item.quantity ?? 1;
+          const itemId = String(item._id ?? item.id);
 
           return (
-            <React.Fragment key={item._id}>
+            <React.Fragment key={itemId}>
               <div className="CartDropdown_Card">
                 <div className="CartDropdown_CardTop" >
                   <div className="CartDropdown_Details">
@@ -263,9 +264,9 @@ export const CartInfo: React.FC<CartInfoProps> = ({
                 <div className="CartDropdown_CardDown">
                   <div className="Cart_CheckboxStock">
                     <Checkbox
-                      checked={checkedItems.has(item._id)}
+                      checked={checkedItems.has(itemId)}
                       onChange={(isChecked) =>
-                        handleCheckboxChange(item._id, isChecked)
+                        handleCheckboxChange(itemId, isChecked)
                       }
                     />
                   </div>
@@ -273,7 +274,7 @@ export const CartInfo: React.FC<CartInfoProps> = ({
                     initialCount={itemQuantity}
                     onCountChange={(newQuantity) =>
                       handleQuantityChange(
-                        item._id,
+                        itemId,
                         newQuantity > itemQuantity ? "increase" : "decrease"
                       )
                     }
@@ -329,7 +330,7 @@ export const CartInfo: React.FC<CartInfoProps> = ({
                         >
                           <button
                             className={styles.counterButton}
-                            onClick={() => decrementExtra(item._id, extra._id)}
+                            onClick={() => decrementExtra(itemId, extra._id)}
                             disabled={extra.quantity === 0}
                           >
                             <HiMinus />
@@ -339,7 +340,7 @@ export const CartInfo: React.FC<CartInfoProps> = ({
                           </div>
                           <button
                             className={styles.counterButton}
-                            onClick={() => incrementExtra(item._id, extra._id)}
+                            onClick={() => incrementExtra(itemId, extra._id)}
                           >
                             <MdAdd
                               style={{

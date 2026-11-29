@@ -26,7 +26,15 @@ export const getOneHourFromNow = () => {
   }).replace(/\s/, ' ');
 };
 
-export const validateDeliveryTime = (selectedDateTime: Date, selectedDate: string): { isValid: boolean; message?: string } => {
+export const validateDeliveryTime = (
+  selectedDateTime: Date,
+  selectedDate: string
+): {
+  isValid: boolean;
+  message?: string;
+  nextDayDate?: string;
+  nextDayTime?: string;
+} => {
   const now = new Date();
   
   // Create a proper date object combining selected date and time

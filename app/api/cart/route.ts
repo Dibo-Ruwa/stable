@@ -8,7 +8,7 @@ import { CartItem } from "@/utils/types/types";
 import { Subscription } from "@/utils/models/Subscription";
 import mongoose from "mongoose"; // Import mongoose
 
-export async function POST(req: Request, res: Response) {
+export async function POST(req: Request) {
   try {
     await connectDB();
     const session = await getServerSession(authOptions);
@@ -107,7 +107,7 @@ export async function POST(req: Request, res: Response) {
   }
 }
 
-export async function GET(req: Request, res: Response) {
+export async function GET(req: Request) {
   try {
     await connectDB();
 
@@ -141,7 +141,7 @@ export async function GET(req: Request, res: Response) {
   }
 }
 
-export async function PUT(req: Request, res: Response) {
+export async function PUT(req: Request) {
   try {
     await connectDB();
     const body = await req.json();
@@ -177,7 +177,7 @@ export async function PUT(req: Request, res: Response) {
   }
 }
 
-export async function DELETE(req: Request, res: Response) {
+export async function DELETE(req: Request) {
   try {
     await connectDB();
 

@@ -4,7 +4,7 @@ import { Container } from "./userDropdown.styles";
 import { useSession } from "next-auth/react";
 import useAuth from "@/hooks/useAuth";
 
-const UserDropdown = ({ toggle }) => {
+const UserDropdown = ({ toggle }: { toggle?: () => void }) => {
   const { data: session } = useSession({ required: false });
   const { signout } = useAuth();
 

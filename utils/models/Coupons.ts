@@ -50,7 +50,7 @@ couponSchema.index({ 'usageHistory.user': 1, code: 1 });
 // Add method to check if user can use coupon
 couponSchema.methods.canUserUse = function(userId: string) {
   if (this.allowMultipleUses) return true;
-  return !this.usageHistory.some(usage => 
+  return !this.usageHistory.some((usage: { user: mongoose.Types.ObjectId }) =>
     usage.user.toString() === userId.toString()
   );
 };

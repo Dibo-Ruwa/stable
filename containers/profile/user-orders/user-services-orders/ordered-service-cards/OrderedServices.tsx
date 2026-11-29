@@ -4,32 +4,9 @@ import "../user-services-orders.css";
 import { IoMdStopwatch } from "react-icons/io";
 import { LuPhone } from "react-icons/lu";
 import styled from "styled-components";
+import type { Quote as QuoteData } from "@/hooks/useQuote";
 
-interface QuoteItem {
-  name: string;
-  amount: number;
-  _id: string;
-}
-
-interface Quote {
-  _id: string;
-  type: string;
-  status: string;
-  currentLocation?: string;
-  deliveryLocation?: string;
-  from?: string;
-  date: string;
-  description?: string;
-  isPaid: boolean;
-  image?: string;
-  items: QuoteItem[];
-  user: {
-    firstName: string;
-    lastName: string;
-    phone: string;
-    address: string;
-  };
-}
+type Quote = QuoteData & { image?: string };
 
 interface OrderedServicesProps {
   quote: Quote;
@@ -81,7 +58,7 @@ const ContentWrapper = styled.div`
   justify-content: space-between;
 `;
 
-const ServiceHeader = styled.div`
+const ServiceHeader = styled.div<{ isPaid: boolean }>`
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -143,6 +120,8 @@ const ItemsList = styled.div`
 `;
 
 export const OrderedServices: React.FC<OrderedServicesProps> = ({ quote }) => {
+  const quoteUser = typeof quote.user === "string" ? undefined : quote.user;
+
   const getServiceImage = (type: string) => {
     const defaultImages = {
       // Fix the path - remove extra 'images' directory
@@ -181,12 +160,12 @@ export const OrderedServices: React.FC<OrderedServicesProps> = ({ quote }) => {
         return (
           <>
             <div className="info-item location">
-              Address: {quote.from || quote.user.address}
+              Address: {quote.from || quoteUser?.address}
             </div>
             <ItemsList>
-              {quote.items.map(item => (
-                <div key={item._id} className="item-tag">
-                  {item.name} <span>×{item.amount}</span>
+              {quote.items.map((item, index) => (
+                <div key={item._id ?? `${quote._id}-${index}`} className="item-tag">
+                  {item.name} <span>×{item.amount ?? item.quantity}</span>
                 </div>
               ))}
             </ItemsList>
@@ -232,7 +211,7 @@ export const OrderedServices: React.FC<OrderedServicesProps> = ({ quote }) => {
               </div>
               <div className="info-item">
                 <LuPhone />
-                <span>{quote.user.phone}</span>
+                <span>{quoteUser?.phone}</span>
               </div>
               {renderServiceDetails()}
               <div className="info-item">

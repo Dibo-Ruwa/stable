@@ -19,6 +19,7 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Product } from "@/constants";
+import { FoodData } from "@/utils/types/types";
 
 interface ProductCardProps {
   product: Product;
@@ -40,8 +41,49 @@ const ProductCard: FC<ProductCardProps> = ({ product, active, restaurant }) => {
         ? calculateDiscountedPrice(product.price, product.discount)
         : product.price;
 
-      const productWithDiscountedPrice = { ...product, price: discountedPrice };
-      addToCart(productWithDiscountedPrice);
+      const cartProduct: FoodData = {
+        _id: String(product.id),
+        id: String(product.id),
+        title: product.title,
+        prep_time: product.prep_time,
+        categories: product.categories,
+        price: discountedPrice,
+        imageUrl: product.imageURL,
+        isOutOfStock: false,
+        vendor: {
+          _id: product.vendor,
+          name: product.vendor,
+          phone: "",
+          owner: "",
+          allowPickup: false,
+          branch: [],
+          operations: [],
+        },
+        discount: product.discount ?? 0,
+        extras: (product.extras ?? []).map((extra) => ({
+          quantity: 0,
+          _id: String(extra.id),
+          id: String(extra.id),
+          title: extra.title,
+          prep_time: extra.prep_time,
+          categories: extra.categories,
+          price: extra.price,
+          imageUrl: extra.imageURL,
+          vendor: {
+            _id: product.vendor,
+            name: extra.vendor,
+          },
+          discount: extra.discount,
+          slug: extra.slug,
+        })),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        slug: product.slug,
+        __v: 0,
+        quantity: 1,
+      };
+
+      addToCart(cartProduct);
     } else {
       router.push("signin");
       toast("Please sign in to add item to cart");

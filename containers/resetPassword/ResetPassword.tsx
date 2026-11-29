@@ -92,6 +92,7 @@ const ResetPassword = ({ token }: ResetPasswordProps) => {
 
   const { formData, handleChange, errors, setFormData } = useForm(
     {
+      email: "",
       password: "",
       confirmPassword: "",
     },
@@ -160,7 +161,7 @@ const ResetPassword = ({ token }: ResetPasswordProps) => {
           type="password"
           id="new-password"
           value={formData.password}
-          onChange={(e) => handleChange(e, e.target.name)}
+          onChange={(e) => handleChange(e, "password")}
           error={errors.password}
           showPasswordToggle
         />

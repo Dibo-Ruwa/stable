@@ -15,13 +15,13 @@ import OrderConfirmation, { SessionConfirmation } from "@/emails/FoodOrder";
 
 export async function PUT(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await connectDB();
     let order;
 
-    const id = params.id;
+    const { id } = await params;
 
     if (!req.body)
       return NextResponse.json({ error: "Data is missing" }, { status: 400 });
@@ -109,7 +109,7 @@ export async function PUT(
   }
 }
 
-export async function GET(req: Request, res: Response) {
+export async function GET(req: Request) {
   try {
     await connectDB();
 

@@ -70,7 +70,7 @@ const ForgotPassword = () => {
               type="email"
               name="email"
               value={formData.email}
-              onChange={(e) => handleChange(e, e.target.name)}
+              onChange={(e) => handleChange(e, "email")}
               placeHolder="Enter your registered email"
             />
           </FormControl>

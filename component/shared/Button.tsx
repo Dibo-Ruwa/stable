@@ -5,6 +5,8 @@ interface ButtonProps {
   text: string;
   className?: string;
   onClick?: () => void;
+  loading?: boolean;
+  disabled?: boolean;
 }
 interface AuthButtonProps {
   text: string;
@@ -20,10 +22,17 @@ export const Button: React.FC<ButtonProps> = ({
   text,
   className = "",
   onClick,
+  loading = false,
+  disabled = false,
 }) => {
   return (
-    <button type="button" className={`button ${className}`} onClick={onClick}>
-      {text}
+    <button
+      type="button"
+      className={`button ${className}`}
+      onClick={onClick}
+      disabled={disabled || loading}
+    >
+      {loading ? "Loading..." : text}
     </button>
   );
 };

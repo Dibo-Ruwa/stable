@@ -54,14 +54,14 @@ const MostSold: React.FC<MostSoldProps> = ({
     const savedCartItems = localStorage.getItem("cartItems");
     if (savedCartItems) {
       const parsedCartItems: FoodData[] = JSON.parse(savedCartItems);
-      const itemIds = new Set(parsedCartItems.map((item) => item._id));
+      const itemIds = new Set(parsedCartItems.map((item) => String(item._id ?? item.id)));
       setAddedItems(itemIds);
     }
   }, []);
 
   // Update addedItems when cartItems change
   useEffect(() => {
-    const itemIds = new Set(cartItems.map((item) => item._id));
+    const itemIds = new Set(cartItems.map((item) => String(item._id ?? item.id)));
     setAddedItems(itemIds);
   }, [cartItems]);
 
